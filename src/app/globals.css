@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712; /* gray-950 */
+  --foreground: #f9fafb; /* gray-50 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* ── Print styles ──────────────────────────────────────────────────────── */
+@media print {
+  @page { margin: 1.2cm; }
+
+  .no-print { display: none !important; }
+
+  body { background: white !important; color: black !important; }
+
+  /* Timeline spine and cards */
+  .bg-gray-800, .bg-gray-900, .bg-gray-950 {
+    background: white !important;
+    border-color: #d1d5db !important;
+  }
+  .text-white  { color: black   !important; }
+  .text-gray-400, .text-gray-500, .text-gray-600 { color: #4b5563 !important; }
+  .text-orange-400 { color: #ea580c !important; }
+
+  /* Avoid breaking a step across pages */
+  [data-step] { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Keep colour badge text readable */
+  [class*="bg-"][class*="/40"] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  /* Remove frosted-glass header from printed page */
+  header { position: static !important; backdrop-filter: none !important; }
+}
